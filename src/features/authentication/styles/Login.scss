@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --cl-blue: #075dcc;
+  --cl-blue-dark: #064ca8;
+  --cl-ink: #101d49;
+  --cl-muted: #68738c;
+  --cl-border: #d8dfeb;
+  --cl-error: #c62828;
+}
+
+.cl-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: #f5f8fd;
+  color: var(--cl-ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.cl-shell { width: min(100%, 460px); }
+.cl-header { display: flex; align-items: center; justify-content: center; gap: 13px; margin: 0 4px 30px; }
+.cl-brand-mark { width: 42px; height: 42px; display: grid; place-items: center; color: var(--cl-blue); }
+.cl-brand-name { font-size: clamp(17px, 3vw, 22px); font-weight: 700; letter-spacing: -.7px; }
+.cl-close { margin-left: auto; border: 0; background: transparent; color: var(--cl-ink); padding: 6px 10px; font-size: 29px; line-height: 1; cursor: pointer; }
+.cl-card { background: #fff; border: 1px solid #e7edf6; border-radius: 18px; padding: 30px; box-shadow: 0 8px 28px rgba(25, 58, 110, .06); }
+.cl-card-heading { margin-bottom: 28px; }
+.cl-card-heading h1 { margin: 0; color: var(--cl-ink); font-size: 25px; line-height: 1.25; letter-spacing: -.7px; }
+.cl-card-heading p { margin: 7px 0 0; color: var(--cl-muted); font-size: 14px; }
+.cl-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.cl-label { color: var(--cl-ink); font-size: 14px; font-weight: 600; }
+.cl-input-wrap { position: relative; display: flex; align-items: center; }
+.cl-input-icon { position: absolute; left: 13px; display: grid; place-items: center; color: var(--cl-muted); pointer-events: none; }
+.cl-input { width: 100%; min-height: 48px; box-sizing: border-box; border: 1px solid var(--cl-border); border-radius: 9px; padding: 12px 13px 12px 42px; background: #fff; color: var(--cl-ink); font: inherit; font-size: 14px; outline: none; transition: border-color .15s, box-shadow .15s; }
+.cl-input::placeholder { color: #98a1b2; }
+.cl-input:focus { border-color: var(--cl-blue); box-shadow: 0 0 0 3px rgba(7, 93, 204, .10); }
+.cl-password-input { padding-right: 45px; }
+.cl-password-toggle { position: absolute; right: 10px; display: grid; place-items: center; border: 0; padding: 6px; color: var(--cl-muted); background: transparent; cursor: pointer; }
+.cl-error { color: var(--cl-error); font-size: 12px; line-height: 1.4; }
+.cl-field.has-error .cl-input { border-color: var(--cl-error); }
+.cl-forgot-row { display: flex; justify-content: flex-end; margin: -4px 0 22px; }
+.cl-text-button { border: 0; padding: 0; background: transparent; color: var(--cl-blue); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.cl-text-button:hover { color: var(--cl-blue-dark); text-decoration: underline; }
+.cl-submit { width: 100%; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--cl-blue); border-radius: 9px; background: var(--cl-blue); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s; }
+.cl-submit:hover:not(:disabled) { background: var(--cl-blue-dark); border-color: var(--cl-blue-dark); }
+.cl-submit:disabled { opacity: .65; cursor: not-allowed; }
+.cl-register { margin: 22px 0 0; text-align: center; color: var(--cl-muted); font-size: 13px; }
+
+@media (max-width: 560px) {
+  .cl-page { padding: 22px 12px; align-items: start; }
+  .cl-header { margin: 4px 2px 25px; }
+  .cl-brand-name { font-size: 17px; }
+  .cl-card { padding: 24px 19px; border-radius: 15px; }
+  .cl-card-heading h1 { font-size: 22px; }
+}
