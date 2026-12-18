@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Select } from 'antd';
+import { useEffect, useMemo, useState } from 'react';
+import { Select, Spin } from 'antd';
 import {
   ArrowLeft,
   ArrowRight,
@@ -109,6 +109,8 @@ export function Registration() {
   const [errors, setErrors] = useState({} as any);
   const [showPassword, setShowPassword] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [formErrors, setFormErrors] = useState("");
+  const [pending, setPending] = useState(false);
 
   const navigate = useNavigate();
 
@@ -147,12 +149,19 @@ export function Registration() {
 
   const handleRegister = async (values: RegisterPayload) => {
     try {
+      setFormErrors("");
+      setPending(true)
       const response = await registerUser(values);
       setSubmitted(true);
-    } catch (error) {
-      console.error(error);
+    } catch (error: any) {
+      setFormErrors(error.message);
+      setPending(false)
     }
   };
+
+  useEffect(() => {
+    setFormErrors("");
+  }, [step, values])
 
   if (submitted) {
     return (
@@ -162,7 +171,7 @@ export function Registration() {
           <h1>Details submitted</h1>
           <p>Your registration details are ready for verification.</p>
           <div>
-            <button className="cw-button cw-button-primary" type="button"
+            <button className="cw-button cw-button-primary cw-login" type="button"
               onClick={() => navigate("/login")}>
                 Login <ArrowRight size={18} />
             </button>
@@ -320,12 +329,13 @@ export function Registration() {
                 Continue <ArrowRight size={18} />
               </button>
             ) : (
-              <button className="cw-button cw-button-primary" type="button"
-              onClick={submit}>
-                Create account <ArrowRight size={18} />
+              <button className="cw-button cw-button-primary" type="button" onClick={submit} disabled={pending}>
+                Create account {pending ? <Spin style={{color: "white"}}/> :<ArrowRight size={18} />}
               </button>
             )}
           </div>
+
+          <div className='cw-form-errors'>{formErrors}</div>
         </form>
 
         <div className="cw-help">Need help? <a href="mailto:support@example.com">Contact support</a></div>

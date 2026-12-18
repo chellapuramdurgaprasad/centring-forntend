@@ -73,12 +73,14 @@
 .cw-button-primary:hover { background: var(--cw-blue-dark); border-color: var(--cw-blue-dark); }
 .cw-button-secondary { border: 1px solid var(--cw-border); background: #fff; color: var(--cw-ink); }
 .cw-button-secondary:hover { border-color: var(--cw-blue); color: var(--cw-blue); }
+.cw-login { margin: 0.5rem 0rem; }
 .cw-help { margin-top: 20px; text-align: center; color: var(--cw-muted); font-size: 13px; }
 .cw-help a { margin-left: 4px; color: var(--cw-blue); font-weight: 600; text-decoration: none; }
 .cw-success { text-align: center; padding: 52px 28px; }
 .cw-success-icon { width: 54px; height: 54px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 50%; background: #eaf7ef; color: #21834b; }
 .cw-success h1 { margin: 0 0 8px; font-size: 23px; }
 .cw-success p { margin: 0; color: var(--cw-muted); font-size: 14px; }
+.cw-form-errors { text-align: center; color: var(--cw-error); margin: 1rem; font-size: 14px;}
 
 @media (max-width: 560px) {
   .cw-page { padding: 22px 12px; align-items: start; }

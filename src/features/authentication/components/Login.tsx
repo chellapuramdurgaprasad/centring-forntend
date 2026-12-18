@@ -28,6 +28,7 @@ function Login() {
   const [errors, setErrors] = useState({} as any);
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const navigate = useNavigate();
 
@@ -53,9 +54,11 @@ function Login() {
   const handleLogin = async (values: LoginPayload) => {
     try {
       setIsLoading(true);
+      setError("");
       const response = await loginUser(values);
       setIsLoading(false);
-    } catch (error) {
+    } catch (error: any) {
+      setError(error.message)
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -132,10 +135,14 @@ function Login() {
             {isLoading ? 'Logging in…' : 'Login'}
             {!isLoading && <ArrowRight size={18} />}
           </button>
+
+          <div className='cl-error'>
+            {error}
+          </div>
         </form>
 
           <p className="cl-register">Don't have an account?{' '}
-            <button className="cl-text-button" type="button" onClick={() => navigate("/register")}>Create account</button>
+            <button className="cl-text-button" type="button" onClick={() => navigate("/registration")}>Create account</button>
           </p>
       </section>
     </main>

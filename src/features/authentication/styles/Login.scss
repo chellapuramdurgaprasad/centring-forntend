@@ -46,6 +46,7 @@
 .cl-submit:hover:not(:disabled) { background: var(--cl-blue-dark); border-color: var(--cl-blue-dark); }
 .cl-submit:disabled { opacity: .65; cursor: not-allowed; }
 .cl-register { margin: 22px 0 0; text-align: center; color: var(--cl-muted); font-size: 13px; }
+.cl-error { margin: 1rem 0rem; color: var(--cl-error); text-align: center; font-size: 14px;}
 
 @media (max-width: 560px) {
   .cl-page { padding: 22px 12px; align-items: start; }
