@@ -18,28 +18,6 @@ const Home: React.FC = () => {
 
   return (
     <div className="home">
-      {/* <header className="home__header">
-        <div className="home__logo">
-          <span className="home__logo-icon">CW</span>
-          <span>Centring Works</span>
-        </div>
-
-        <nav className="home__nav">
-          <button
-            className="btn btn--login"
-            onClick={handleLogin}
-          >
-            Login
-          </button>
-
-          <button
-            className="btn btn--register"
-            onClick={handleRegister}
-          >
-            Register
-          </button>
-        </nav>
-      </header> */}
 
       <main className="home__content">
         <section className="home__hero">

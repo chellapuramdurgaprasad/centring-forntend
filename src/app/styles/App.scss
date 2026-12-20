@@ -1,0 +1,17 @@
+
+.app {
+
+    &-header{
+        height: var(--header-height);
+        position: fixed;
+        left: 0px;
+        right: 0px;
+        top: 0px;
+    }
+
+    &-body{
+        margin-top: var(--header-height);
+        height: calc(100vh - var(--header-height));
+        overflow: auto;
+    }
+}

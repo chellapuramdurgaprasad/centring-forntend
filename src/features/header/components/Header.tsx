@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, LogOut, Menu, Search, Settings, UserRound, UsersRound, X } from "lucide-react";
-import "../styles/Header.scss";
 import { useAuth } from "../../authentication/hooks/useAuth";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { RouteConstants } from "../../../routes/utils/routeConstants";
+import "../styles/Header.scss";
 
 export type HeaderNavItem = {
   label: string;
@@ -19,9 +19,6 @@ type Props = {
   onSignUp?: () => void;
   onSearch?: (query: string) => void;
   onNavigate?: (href: string) => void;
-  onProfile?: () => void;
-  onSettings?: () => void;
-  onLogout?: () => void;
 };
 
 const defaultNav: HeaderNavItem[] = [
@@ -35,12 +32,9 @@ export function Header({
   organizationName = "Centring Workers Union",
   userName = "User",
   userAvatarUrl,
-  navItems = defaultNav,
+  navItems = [],
   onSearch,
-  onNavigate,
-  onProfile,
-  onSettings,
-  onLogout,
+  onNavigate
 }: Props) {
   const [query, setQuery] = useState("");
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -92,11 +86,11 @@ export function Header({
   return (
     <header className="centring-header" ref={rootRef}>
       <div className="centring-header__inner">
-        <a className="centring-header__brand" href="/" onClick={(e) => { e.preventDefault(); goTo("/"); }}>
+        <Link className="centring-header__brand" to={RouteConstants.Home}>
           <UsersRound className="centring-header__brand-icon" aria-hidden="true" />
           <span className="centring-header__divider" />
           <span className="centring-header__brand-name">{organizationName}</span>
-        </a>
+        </Link>
 
         {!auth.isLoggedIn ? (
           <div className="centring-header__auth">
@@ -138,9 +132,9 @@ export function Header({
                 {profileOpen && (
                   <div className="centring-header__dropdown centring-header__profile-menu">
                     <div className="centring-header__profile-name">{userName}</div>
-                    <button className="centring-header__dropdown-link" type="button" onClick={() => { onProfile?.(); setProfileOpen(false); }}><UserRound size={16} />My profile</button>
-                    <button className="centring-header__dropdown-link" type="button" onClick={() => { onSettings?.(); setProfileOpen(false); }}><Settings size={16} />Settings</button>
-                    <button className="centring-header__dropdown-link" type="button" onClick={() => { onLogout?.(); setProfileOpen(false); }}><LogOut size={16} />Sign out</button>
+                    <button className="centring-header__dropdown-link" type="button" onClick={() => { }}><UserRound size={16} />My profile</button>
+                    <button className="centring-header__dropdown-link" type="button" onClick={() => { }}><Settings size={16} />Settings</button>
+                    <button className="centring-header__dropdown-link" type="button" onClick={() => { auth.logout() }}><LogOut size={16} />Sign out</button>
                   </div>
                 )}
               </div>

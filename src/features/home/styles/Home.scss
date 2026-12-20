@@ -1,40 +1,9 @@
 
 .home {
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   background: #f8fafc;
   color: #1e293b;
-
-  &__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 8%;
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-  }
-
-  &__logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 20px;
-    font-weight: 700;
-
-    &-icon {
-      background: #2563eb;
-      color: #ffffff;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-  }
-
-  &__nav {
-    display: flex;
-    gap: 12px;
-  }
 
   &__content {
     flex: 1;
