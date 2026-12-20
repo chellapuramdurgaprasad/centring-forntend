@@ -4,6 +4,9 @@ import '../styles/Login.scss';
 import { loginUser } from '../services/authentication';
 import type { LoginPayload } from '../types/authentication.types';
 import { useNavigate } from 'react-router';
+import { setLocalStorage } from '../../../shared/utils/localStorage';
+import { useAuth } from '../hooks/useAuth';
+import { RouteConstants } from '../../../routes/utils/routeConstants';
 
 function validate(values: any) {
   const errors = {} as any;
@@ -31,6 +34,7 @@ function Login() {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
+  const auth = useAuth();
 
   const update = (key: any, value: any) => {
     setValues((current) => ({ ...current, [key]: value }));
@@ -53,15 +57,30 @@ function Login() {
 
   const handleLogin = async (values: LoginPayload) => {
     try {
+      
       setIsLoading(true);
       setError("");
       const response = await loginUser(values);
       setIsLoading(false);
+      setLocalStorage({
+        accessToken: response.accessToken
+      })
+      delete response.accessToken;
+      auth.login({
+        isLoggedIn: true,
+        user: response
+      });
+      navigate(RouteConstants.DASHBOARD);
+    
     } catch (error: any) {
+    
       setError(error.message)
       console.error(error);
+    
     } finally {
+    
       setIsLoading(false);
+    
     }
   };
 

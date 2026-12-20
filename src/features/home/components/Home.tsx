@@ -2,6 +2,7 @@
 import React from "react";
 import "../styles/Home.scss";
 import { useNavigate } from "react-router";
+import { Header } from "../../header/components/Header";
 
 const Home: React.FC = () => {
 
@@ -17,7 +18,7 @@ const Home: React.FC = () => {
 
   return (
     <div className="home">
-      <header className="home__header">
+      {/* <header className="home__header">
         <div className="home__logo">
           <span className="home__logo-icon">CW</span>
           <span>Centring Works</span>
@@ -38,7 +39,7 @@ const Home: React.FC = () => {
             Register
           </button>
         </nav>
-      </header>
+      </header> */}
 
       <main className="home__content">
         <section className="home__hero">

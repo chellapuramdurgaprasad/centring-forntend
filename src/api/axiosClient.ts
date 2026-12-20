@@ -11,4 +11,25 @@ const axiosClient = axios.create({
   withCredentials: true,
 });
 
+axiosClient.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("accessToken");
+    if(token){
+      config.headers.Authorization = `bearer ${token}`
+    }
+
+    return config;
+  },
+  (error) => {
+
+  }
+)
+
+axios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+
+  }
+)
+
 export { axiosClient };

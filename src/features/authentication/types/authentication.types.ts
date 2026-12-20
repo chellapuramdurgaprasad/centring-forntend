@@ -23,3 +23,10 @@ export interface AuthResponse {
   accessToken?: string;
   refreshToken?: string;
 }
+
+export type AuthContextType = {
+  isLoggedIn: boolean,
+  user: any,
+  login: ({isLoggedIn, user}: { isLoggedIn: boolean, user: any}) => void,
+  logout: () => void
+}
