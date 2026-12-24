@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const axiosClient = axios.create({
 //   baseURL: import.meta.env.VITE_API_BASE_URL,
-  baseURL: "http://localhost:8082/api/v1/masters/",
+  baseURL: "http://localhost:8082/api",
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',

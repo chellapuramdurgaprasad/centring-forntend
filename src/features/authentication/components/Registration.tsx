@@ -12,8 +12,8 @@ import {
 } from 'lucide-react';
 import '../styles/Registration.scss';
 import { useNavigate } from 'react-router';
-import { registerUser } from '../services/authentication';
-import type { RegisterPayload } from '../types/authentication.types';
+import { getStatesAndDistricts, registerUser } from '../services/authentication';
+import type { RegisterPayload, StateAndDistrictsResponse } from '../types/authentication.types';
 
 const STEPS = [
   { label: 'Business Details', icon: BriefcaseBusiness },
@@ -24,22 +24,6 @@ const STEPS = [
 const UNION_OPTIONS = [
   { value: 'Telangana Centring Workers Union', label: 'Telangana Centring Workers Union' },
 ];
-
-const STATE_OPTIONS = [
-  { value: 'Telangana', label: 'Telangana' },
-];
-
-const DISTRICT_OPTIONS = {
-  Telangana: [
-    'Adilabad', 'Bhadradri Kothagudem', 'Hanumakonda', 'Hyderabad', 'Jagtial',
-    'Jangaon', 'Jayashankar Bhupalpally', 'Jogulamba Gadwal', 'Kamareddy',
-    'Karimnagar', 'Khammam', 'Komaram Bheem Asifabad', 'Mahabubabad',
-    'Mahabubnagar', 'Mancherial', 'Medak', 'Medchal–Malkajgiri', 'Mulugu',
-    'Nagarkurnool', 'Nalgonda', 'Narayanpet', 'Nirmal', 'Nizamabad',
-    'Peddapalli', 'Rajanna Sircilla', 'Rangareddy', 'Sangareddy',
-    'Siddipet', 'Suryapet', 'Vikarabad', 'Wanaparthy', 'Warangal', 'Yadadri Bhuvanagiri',
-  ].map((district) => ({ value: district, label: district })),
-} as any;
 
 const INITIAL_VALUES = {
   organizationName: '',
@@ -111,13 +95,16 @@ export function Registration() {
   const [submitted, setSubmitted] = useState(false);
   const [formErrors, setFormErrors] = useState("");
   const [pending, setPending] = useState(false);
+  const [statesAndDistricts, setStatesAndDistricts] = useState<StateAndDistrictsResponse[]>([])
 
   const navigate = useNavigate();
 
-  const districts = useMemo(
-    () => DISTRICT_OPTIONS[values.stateCode] || [],
-    [values.stateCode],
-  );
+  const STATE_OPTIONS = statesAndDistricts.map(v => ({ value: v.stateName, label: v.stateName }));
+  const DISTRICT_OPTIONS = statesAndDistricts
+  .reduce((acc: any, curr: any) => {
+    acc[curr.stateName] = curr.districts.map((district: any) => ({ value: district, label: district }));
+    return acc;
+  }, {});
 
   const update = (key: any, value: any) => {
     setValues((current) => ({ ...current, [key]: value }));
@@ -162,6 +149,19 @@ export function Registration() {
   useEffect(() => {
     setFormErrors("");
   }, [step, values])
+
+  useEffect(() => {
+    const fetchStates = async () => {
+        try{
+          const res = await getStatesAndDistricts();
+          setStatesAndDistricts(res)
+        }catch(error: any){
+          setFormErrors(error.message)
+        }
+    }
+
+    fetchStates();
+  }, [])
 
   if (submitted) {
     return (
@@ -302,7 +302,7 @@ export function Registration() {
                   className="cw-select"
                   value={values.districtCode || undefined}
                   onChange={(value) => update('districtCode', value)}
-                  options={districts}
+                  options={DISTRICT_OPTIONS[values.stateCode as any]}
                   placeholder="Select district"
                   showSearch
                   optionFilterProp="label"
