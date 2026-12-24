@@ -48,3 +48,12 @@ export const getStatesAndDistricts = async (): Promise<StateAndDistrictsResponse
     throw e;
   }
 }
+
+export const refresh = async () => {
+  try{
+    const { data } = await axiosClient.get(API_ENDPOINTS.REFRESH);
+    return data;
+  }catch(e){
+    throw e;
+  }
+}

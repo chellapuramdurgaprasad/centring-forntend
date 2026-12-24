@@ -28,7 +28,8 @@ export type AuthContextType = {
   isLoggedIn: boolean,
   user: any,
   login: ({isLoggedIn, user}: { isLoggedIn: boolean, user: any}) => void,
-  logout: () => void
+  logout: () => void,
+  isLoading: boolean
 }
 
 export type StateAndDistrictsResponse = {

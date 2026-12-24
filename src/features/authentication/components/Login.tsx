@@ -4,7 +4,6 @@ import '../styles/Login.scss';
 import { loginUser } from '../services/authentication';
 import type { LoginPayload } from '../types/authentication.types';
 import { useNavigate } from 'react-router';
-import { setLocalStorage } from '../../../shared/utils/localStorage';
 import { useAuth } from '../hooks/useAuth';
 import { RouteConstants } from '../../../routes/utils/routeConstants';
 
@@ -62,10 +61,6 @@ function Login() {
       setError("");
       const response = await loginUser(values);
       setIsLoading(false);
-      setLocalStorage({
-        accessToken: response.accessToken
-      })
-      delete response.accessToken;
       auth.login({
         isLoggedIn: true,
         user: response
