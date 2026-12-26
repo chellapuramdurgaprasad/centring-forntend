@@ -79,6 +79,14 @@ function Login() {
     }
   };
 
+  const checkboxHandler = (e: any) => {
+    if(e.target.checked){
+      setValues(() => ({ mobileNumber:"7780117749", password: "Nani@1234" }));
+    }else{
+      setValues(() => ({ mobileNumber:"", password: "" }))
+    }
+  }
+
   return (
     <main className="cl-page">
       <section className="cl-shell" aria-label="Centring Workers Union login">
@@ -89,7 +97,10 @@ function Login() {
         <form className="cl-card" noValidate>
           <div className="cl-card-heading">
             <h1>Welcome back</h1>
-            <p>Login to your account</p>
+            <div style={{display:'flex', justifyContent:"space-between"}}>
+              <p>Login to your account</p>
+              <input type='checkbox' onChange={checkboxHandler}/>
+            </div>
           </div>
 
           <div className={`cl-field${errors.mobileNumber ? ' has-error' : ''}`}>

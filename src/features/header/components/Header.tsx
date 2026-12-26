@@ -4,6 +4,7 @@ import { useAuth } from "../../authentication/hooks/useAuth";
 import { Link, useNavigate } from "react-router";
 import { RouteConstants } from "../../../routes/utils/routeConstants";
 import "../styles/Header.scss";
+import { logout } from "../service/Header";
 
 export type HeaderNavItem = {
   label: string;
@@ -78,9 +79,14 @@ export function Header({
     if (query.trim()) onSearch?.(query.trim());
   };
 
-  const logoutHandler = () => {
-    auth.logout();
-    navigate(RouteConstants.LOGIN);
+  const logoutHandler = async () => {
+    try{
+      await logout();
+      auth.logout();
+      navigate(RouteConstants.LOGIN);
+    }catch(e){
+      console.log(e);
+    }
   }
 
   return (
@@ -95,7 +101,7 @@ export function Header({
         {!auth.isLoggedIn ? (
           <div className="centring-header__auth">
             <button className="centring-header__button centring-header__button--outline" onClick={() => navigate(RouteConstants.REGISTER)} type="button">Sign up</button>
-            <button className="centring-header__button centring-header__button--primary" onClick={logoutHandler} type="button">Sign in</button>
+            <button className="centring-header__button centring-header__button--primary" onClick={() => navigate(RouteConstants.LOGIN)} type="button">Sign in</button>
           </div>
         ) : (
           <>
@@ -134,7 +140,7 @@ export function Header({
                     <div className="centring-header__profile-name">{userName}</div>
                     <button className="centring-header__dropdown-link" type="button" onClick={() => { }}><UserRound size={16} />My profile</button>
                     <button className="centring-header__dropdown-link" type="button" onClick={() => { }}><Settings size={16} />Settings</button>
-                    <button className="centring-header__dropdown-link" type="button" onClick={() => { auth.logout() }}><LogOut size={16} />Sign out</button>
+                    <button className="centring-header__dropdown-link" type="button" onClick={logoutHandler}><LogOut size={16} />Sign out</button>
                   </div>
                 )}
               </div>
